@@ -73,15 +73,18 @@ powershell -File docs/to_pdf.ps1 -Docx "$PWD\rapport.docx" -Pdf "$PWD\rapport.pd
 
 ## Vidéo
 
-`video.mp4` (4 minutes) est fournie dans le dépôt : tournage de l'interface par
-`docs/record_video.py`, voix off synthétisée localement avec XTTS-v2 par
-`docs/voiceover.py` à partir de `docs/narration.md`, puis assemblage par
-`docs/mux_video.py`, qui place chaque phrase sur l'instant réel de sa scène.
+`video.mp4` (4 minutes 42) est fournie dans le dépôt : tournage de l'interface par
+`docs/record_video.py` (frappe visible, légendes incrustées, chaque scène tenue le temps
+de sa phrase), voix off synthétisée localement avec XTTS-v2 par `docs/voiceover.py`
+(phrase par phrase, vitesse et hauteur variables, respiration entre les phrases),
+recadrage en zoom lent de chaque scène par `docs/assemble_video.py`, puis `docs/mux_video.py`
+place chaque phrase sur l'instant réel de sa scène.
 
 ```bash
-python docs/record_video.py     # filmage, écrit docs/video_marks.json
 python docs/voiceover.py        # écrit docs/voice/*.wav et voice_timing.json
-python docs/mux_video.py        # écrit video.mp4
+python docs/record_video.py     # filmage, écrit docs/video_marks.json
+python docs/assemble_video.py   # recadre chaque scène, recolle, écrit video.mp4
+python docs/mux_video.py        # ajoute la voix et normalise le son
 ```
 
 La synthèse demande `pip install coqui-tts torch torchaudio` et un GPU ; elle n'est

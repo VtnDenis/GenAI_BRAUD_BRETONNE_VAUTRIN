@@ -1,35 +1,36 @@
 # Narration de la vidéo (environ 4 minutes)
 
 La démonstration est filmée sans son, puis la voix est synthétisée localement avec XTTS-v2
-(`docs/voiceover.py`, voix intégrée « Damien Black », vitesse 0,9). Le texte ci-dessous est
-lu paragraphe par paragraphe ; `docs/record_video.py` tient chaque scène le temps de sa phrase
-et `docs/mux_video.py` place les fichiers audio sur les instants réels du tournage.
-La question posée à chaque niveau est la même : gravité de CVE-2024-26297 et versions affectées.
+(`docs/voiceover.py`, voix intégrée « Damien Black »). Chaque phrase est synthétisée
+séparément, avec une vitesse et une hauteur légèrement variables et une respiration entre
+les phrases : c'est ce qui casse la monotonie d'une lecture continue.
+`docs/record_video.py` tient chaque scène le temps de sa phrase et `docs/mux_video.py`
+place les fichiers audio sur les instants réels du tournage.
 
 **Carton de titre**
 
-"Une vulnérabilité publiée cette année, un modèle entraîné avant : il ne peut pas la connaître. Ce projet mesure ce que chaque brique ajoute pour répondre quand même. Quatre systèmes, un seul jeu de test, et un protocole figé avant la première mesure."
+"Voici une faille publiée en deux mille vingt-cinq. Le modèle qui va répondre a été entraîné bien avant. Il ne peut pas la connaître. Alors comment lui faire dire la vérité, sans qu'il l'invente ? Quatre systèmes, un seul jeu de test, et un protocole figé avant la première mesure."
 
 **Écran d'accueil**
 
-"Le corpus, ce sont soixante-seize mille quatre cent trente-deux avis CVE publiés en 2024 et 2025 par la NVD, la base tenue par le NIST. Quarante questions, figées avant le premier essai, avec la réponse vérifiée dans la source. Trois essais par question, pour que le hasard ne décide pas du classement. Un seul changement entre deux niveaux, et les résultats comparés question par question."
+"Le corpus, ce sont soixante-seize mille quatre cent trente-deux avis CVE, publiés en 2024 et 2025 par la NVD, la base tenue par le NIST. Chaque avis donne la gravité, les versions touchées, la date. Quarante questions, écrites avant le premier essai, et la réponse attendue lue dans la source. Jamais écrite par un modèle. Trois essais par question, pour que le hasard ne décide pas du classement. Un seul changement entre deux niveaux. Et ce qu'on mesure, ce n'est pas seulement la qualité : c'est aussi le temps et le coût."
 
 **N1**
 
-"Niveau 1 : une recherche hybride. BM25, écrit à la main, classe les fiches par mots-clés. Les vecteurs attrapent les reformulations, et une fusion RRF combine les deux listes. Le modèle reçoit les cinq meilleures fiches et doit les citer. Ici, ClearPass, gravité haute, sept virgule deux, et les versions corrigées six point neuf point treize, six point dix point huit et six point onze point six. Le juge qui note ces réponses appartient à une autre famille de modèles que celui qui répond."
+"Premier système : la recherche. La question arrive en français, les fiches sont en anglais. Alors on cherche de deux façons. BM25 compare les mots. Les vecteurs comparent le sens. Une fusion RRF range les deux listes en une seule. Les cinq meilleures fiches partent au modèle, avec l'ordre de citer. Regardez la réponse. Gravité haute, sept virgule deux. Versions corrigées, six point neuf point treize. Et entre crochets, la fiche d'où vient chaque affirmation. C'est vérifiable en trois secondes."
 
 **N0**
 
-"Niveau 0 : le même modèle, sans aucune fiche. Même question. Il répond qu'il ne sait pas. Sur les quarante cas, dix-huit pour cent seulement, et presque uniquement en refusant. Il ne connaît pas ces vulnérabilités, et rien ne l'aide à les deviner. Ce point de départ est ce qui donne du sens à la suite."
+"Le même modèle, sans rien. Même question. Il répond : je ne sais pas. Il aurait pu inventer un score, une version, une date. Il ne le fait pas. Sur quarante questions, il n'en réussit qu'une sur cinq. Mais il refuse correctement les dix questions sans réponse : celles dont l'information n'existe pas. Il ne connaît pas ces failles, elles sont trop récentes."
 
 **N3**
 
-"Niveau 3 : les dix fiches candidates passent par un second modèle, qui garde les trois plus pertinentes. La réponse est la même, et l'exactitude ne bouge pas. C'est logique : la bonne fiche était déjà dans les dix, donc mieux classer ne fait pas mieux répondre. Le reclassement coûte des jetons et de la latence pour rien, et c'est une conclusion utile : une brique ajoutée ne sert que si la métrique qu'elle vise est dégradée au départ."
+"Troisième idée : reclasser. On demande dix fiches, un second modèle les relit et garde les trois plus pertinentes. Et là, surprise. Aucun gain. La recherche plaçait déjà la bonne fiche en tête. Le filtre peut même en écarter une bonne. Un étage de plus, deux tiers plus cher, et zéro point de plus."
 
 **N2**
 
-"Niveau 2 : un agent. Il choisit ses outils seul. Il cherche, lit la fiche, vérifie les versions, puis décide d'envoyer une alerte. L'alerte est irréversible : le système s'arrête et demande l'autorisation. Je refuse, et l'agent en tient compte sans la relancer. Sur les cent vingt essais, quatre réponses restent fausses, mais chaque réponse citée s'appuie sur une fiche réelle, ce qui n'était pas garanti au niveau précédent."
+"Deuxième système, et le plus intéressant : un agent. On lui donne des outils. Chercher. Lire une fiche. Vérifier une version. Envoyer une alerte. Il choisit lui-même, une action par tour. Regardez. Il lit la fiche. Il vérifie la version. Puis il veut envoyer l'alerte. Et là, le système s'arrête. Autoriser, ou refuser ? Rien ne part sans un clic humain. C'est la seule action irréversible du système, donc le seul endroit où on demande. Six points de mieux que la recherche. Mais quatre fois plus lent : vingt-six secondes, contre sept."
 
-**Slide de résultats**
+**Résultats**
 
-"Ce que l'on retient. La recherche fait l'essentiel : de dix-huit à quatre-vingt-huit pour cent d'exactitude, pour deux cent cinquante-six micro-dollars par demande. L'agent monte à quatre-vingt-quinze pour cent, mais il répond en vingt-six secondes au lieu de sept, et il refuse moins souvent à bon escient. Le reclassement, lui, n'apporte rien de mesurable. Une erreur mérite d'être dite : interrogé sur une CVE qui n'existe pas, le niveau 1 a inventé une fiche et son score. La recherche trouve, elle ne vérifie pas l'existence. Les limites sont claires : deux ans de corpus, quarante cas, et un juge qui se trompe parfois. Le choix final n'est donc pas celui du meilleur score, mais de ce que l'on accepte de payer : sept secondes et un quart de dollar par demande pour un assistant de veille, ou vingt-six secondes pour une réponse qui engage une action."
+"Le tableau. À gauche la qualité, à droite le coût. Le modèle seul : dix-sept pour cent. La recherche : quatre-vingt-huit. L'agent : quatre-vingt-quinze. Le reclassement : quatre-vingt-huit, comme la recherche. Deux briques utiles, donc, et une qui ne paie pas. Restent les limites, parce qu'il y en a. Le corpus s'arrête au trente novembre : une faille publiée après n'existe pas pour le système. Les fiches sont en anglais, les questions en français, et une table de soixante mots ne remplace pas une traduction. Enfin, le juge est un modèle : le verdict est calculé sur ses constats, mais ses constats peuvent se tromper. Ce qu'on retient ? Chercher fait l'essentiel du travail. L'agent ajoute la sûreté du geste, pas la précision. Et le troisième étage, il faut savoir le retirer quand il ne rapporte rien. Merci."

@@ -1,14 +1,24 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>html,body{margin:0;height:100%;background:#0f1620;color:#e8eef6;
-font-family:'Segoe UI',system-ui,sans-serif;display:flex;align-items:center;justify-content:center}
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>html,body{margin:0;height:100%;background:#0f1620;color:#e8eef6;font-family:'Segoe UI',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;overflow:hidden}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .wrap{width:1080px}
-h1{font-size:54px;line-height:1.15;margin:0 0 22px;font-weight:650;letter-spacing:-.5px}
-p{font-size:26px;line-height:1.45;margin:0 0 10px;color:#a8b7c9}
-.accent{color:#5aa9e6}
-.small{font-size:19px;color:#7f8fa3;margin-top:36px}
-img{width:1080px;border-radius:10px;background:#fff;padding:10px}
+.kicker{font-size:18px;letter-spacing:.18em;text-transform:uppercase;color:#5aa9e6;margin:0 0 26px;animation:up .8s cubic-bezier(.2,.7,.2,1) both}
+h1{font-size:58px;line-height:1.12;margin:0 0 18px;font-weight:650;letter-spacing:-.8px}
+h1 span{display:block;animation:up .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:.25s}
+h1 em{font-style:normal;color:#5aa9e6}
+.rule{width:220px;height:5px;background:#5aa9e6;border-radius:3px;margin:26px 0 30px;transform-origin:left;animation:grow .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:.6s}
+.row{display:flex;gap:46px;animation:up 1s ease both;animation-delay:.9s}
+.stat b{display:block;font-size:34px;font-weight:650;color:#e8eef6}
+.stat span{font-size:16px;color:#8ea0b5}
+.small{font-size:18px;color:#7f8fa3;margin-top:44px;animation:up 1s ease both;animation-delay:1.2s}
 </style></head><body><div class="wrap">
-<h1>Un assistant de veille<br>qui <span class="accent">cite ses sources</span></h1>
-<p>Quatre systèmes mesurés sur 76 432 vulnérabilités NVD</p>
-<p>N0 modèle seul &nbsp;/&nbsp; N1 recherche hybride &nbsp;/&nbsp; N2 agent &nbsp;/&nbsp; N3 reclassement</p>
-<p class="small">BRAUD, BRETONNE, VAUTRIN &nbsp;·&nbsp; ECE ING5 &nbsp;·&nbsp; Generative AI</p>
+<p class="kicker">Projet Generative AI · ECE ING5</p>
+<h1><span>Un assistant de veille</span><span>qui <em>cite ses sources</em></span></h1>
+<div class="rule"></div>
+<div class="row">
+<div class="stat"><b>76 432</b><span>avis CVE, 2024 et 2025</span></div>
+<div class="stat"><b>40</b><span>questions figées</span></div>
+<div class="stat"><b>3</b><span>essais par question</span></div>
+</div>
+<p class="small">BRAUD, BRETONNE, VAUTRIN &nbsp;·&nbsp; N0 modèle seul / N1 recherche hybride / N2 agent / N3 reclassement</p>
 </div></body></html>

@@ -60,7 +60,8 @@ def main():
     subprocess.run([
         "ffmpeg", "-y", "-loglevel", "error",
         "-i", str(muet), "-i", str(TRACK),
-        "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest",
+        "-c:v", "copy", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
+        "-c:a", "aac", "-b:a", "192k", "-shortest",
         "-movflags", "+faststart", str(VIDEO)], check=True)
     print(f"video: {duree_video():5.1f} s -> {VIDEO.relative_to(ROOT)}")
 

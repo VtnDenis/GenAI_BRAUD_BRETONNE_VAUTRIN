@@ -1,0 +1,35 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>html,body{margin:0;height:100%;background:#0f1620;color:#e8eef6;font-family:'Segoe UI',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;overflow:hidden}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+body{align-items:flex-start}
+.wrap{width:1080px;padding-top:96px}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+h2{font-size:26px;font-weight:600;color:#8ea0b5;letter-spacing:.06em;text-transform:uppercase;margin:0 0 40px;animation:up .7s ease both}
+.cards{display:flex;gap:22px}
+.card{flex:1;background:#16202e;border:1px solid #22303f;border-radius:14px;padding:30px 26px;animation:up .8s cubic-bezier(.2,.7,.2,1) both}
+.card:nth-child(1){animation-delay:.15s}.card:nth-child(2){animation-delay:.35s}.card:nth-child(3){animation-delay:.55s}.card:nth-child(4){animation-delay:.75s}
+.card b{display:block;font-size:46px;font-weight:650;color:#e8eef6;letter-spacing:-1px}
+.card span{display:block;margin-top:10px;font-size:18px;line-height:1.4;color:#a8b7c9}
+.card i{display:block;margin-top:14px;font-size:15px;font-style:normal;color:#5aa9e6}
+.note{margin-top:44px;font-size:21px;line-height:1.5;color:#a8b7c9;animation:up .9s ease both;animation-delay:1s}
+.note b{color:#e8eef6;font-weight:600}
+</style></head><body><div class="wrap">
+<h2>Le terrain de jeu</h2>
+<div class="cards">
+<div class="card"><b id="n1">0</b><span>avis CVE publiés en 2024 et 2025</span><i>NVD · NIST</i></div>
+<div class="card"><b id="n2">0</b><span>questions écrites avant le premier essai</span><i>20 simples · 10 multi-étapes · 10 sans réponse</i></div>
+<div class="card"><b id="n3">0</b><span>essais par question</span><i>réponse attendue lue dans la source</i></div>
+<div class="card"><b id="n4">0</b><span>changement entre deux niveaux</span><i>protocole figé le 30 novembre</i></div>
+</div>
+<p class="note">Un avis, une fiche : <b>gravité, versions touchées, date, identifiant</b>. Tout ce qu'une réponse doit citer pour être vérifiable.</p>
+<script>
+const cible=[76432,40,3,1];
+document.querySelectorAll('.card b').forEach((el,i)=>{
+  const fin=cible[i], t0=performance.now(), d=1100+i*120;
+  const pas=(t)=>{const p=Math.min((t-t0)/d,1);const e=1-Math.pow(1-p,3);
+    el.textContent=Math.round(fin*e).toLocaleString('fr-FR');
+    if(p<1)requestAnimationFrame(pas);};
+  setTimeout(()=>requestAnimationFrame(pas), 200+i*180);
+});
+</script>
+</div></body></html>

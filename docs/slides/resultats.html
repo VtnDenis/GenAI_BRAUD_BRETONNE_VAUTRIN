@@ -1,13 +1,27 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>html,body{margin:0;height:100%;background:#0f1620;color:#e8eef6;
-font-family:'Segoe UI',system-ui,sans-serif;display:flex;align-items:center;justify-content:center}
-.wrap{width:1080px}
-h1{font-size:54px;line-height:1.15;margin:0 0 22px;font-weight:650;letter-spacing:-.5px}
-p{font-size:26px;line-height:1.45;margin:0 0 10px;color:#a8b7c9}
-.accent{color:#5aa9e6}
-.small{font-size:19px;color:#7f8fa3;margin-top:36px}
-img{width:1080px;border-radius:10px;background:#fff;padding:10px}
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>html,body{margin:0;height:100%;background:#0f1620;color:#e8eef6;font-family:'Segoe UI',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;overflow:hidden}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes gauche{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+.wrap{width:1140px;display:grid;grid-template-columns:690px 1fr;gap:34px;align-items:center}
+h1{grid-column:1/-1;font-size:34px;margin:0 0 6px;font-weight:650;letter-spacing:-.4px;animation:up .8s ease both}
+figure{margin:0;animation:gauche .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:.2s}
+img{width:690px;border-radius:10px;background:#fff;padding:8px}
+figcaption{font-size:16px;color:#7f8fa3;margin-top:12px}
+ul{list-style:none;margin:0;padding:0}
+li{font-size:20px;line-height:1.4;color:#a8b7c9;padding:0 0 18px 26px;position:relative;animation:up .7s ease both;opacity:0}
+li:before{content:'';position:absolute;left:0;top:9px;width:10px;height:10px;border-radius:3px;background:#5aa9e6}
+li b{color:#e8eef6;font-weight:650}
+li:nth-child(1){animation-delay:6s}li:nth-child(2){animation-delay:11s}li:nth-child(3){animation-delay:16s}li:nth-child(4){animation-delay:21s}
+.fin{margin-top:10px;font-size:18px;color:#5aa9e6;animation:up .8s ease both;animation-delay:44s;opacity:0}
 </style></head><body><div class="wrap">
-<h1 style="font-size:40px">Ce que chaque niveau apporte</h1>
-<img src="../figure_resultats.png" alt="résultats">
-<p class="small">40 cas, graine 42, juge d'une autre famille de modèles</p>
+<h1>Ce que chaque brique apporte</h1>
+<figure><img src="../figure_resultats.png" alt="résultats"><figcaption>40 cas, graine 42, juge d'une autre famille de modèles</figcaption></figure>
+<ul>
+<li><b>Modèle seul : 17 %</b><br>il refuse les questions pièges, il ne connaît pas les failles</li>
+<li><b>Recherche : 88 %</b><br>une question sur quatre de plus, sans rien inventer</li>
+<li><b>Agent : 95 %</b><br>4 fois plus lent, et un clic humain avant toute alerte</li>
+<li><b>Reclassement : 88 %</b><br>deux tiers plus cher pour zéro point : à retirer</li>
+</ul>
+<p class="fin">BRAUD, BRETONNE, VAUTRIN · ECE ING5 · Generative AI</p>
 </div></body></html>
