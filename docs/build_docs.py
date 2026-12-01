@@ -299,7 +299,9 @@ def build_report(summary, snapshot, errors, rows):
               "chiffres présentés viennent uniquement de results.csv, produit par "
               "eval/run_eval.py, et le jeu de test a été généré par un script déterministe avant "
               "toute mesure. Aucune réponse attendue n'a été écrite par un modèle, et aucune "
-              "donnée du corpus n'est synthétique.", size=10)
+              "donnée du corpus n'est synthétique. La voix de la vidéo de démonstration est "
+              "synthétisée localement avec XTTS-v2, la parole n'est pas enregistrée par un "
+              "membre du binôme.", size=10)
 
     out = ROOT / "rapport.docx"
     doc.save(out)

@@ -25,3 +25,6 @@ AGENTS.md
 notes/
 *.tmp
 data/outbox.jsonl
+data/voice_track.wav
+video_muet.mp4
+docs/voice/
