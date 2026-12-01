@@ -16,10 +16,11 @@ def main():
     lines = ["| Niveau | Exactitude (pass^3) | Recall@k | Citations | Abstention | Latence | Coût par demande |",
              "|---|---|---|---|---|---|---|"]
     for level, data in levels.items():
-        lines.append("| {} | {} | {} | {} | {} | {:.1f} s | {:.1f} µ$ |".format(
+        latence = f"{data['latence_moyenne_s']:.1f}".replace(".", ",")
+        cout = f"{data['cout_moyen_usd'] * 1e6:.1f}".replace(".", ",")
+        lines.append("| {} | {} | {} | {} | {} | {} s | {} µ$ |".format(
             LABELS[level], pct(data["exactitude_pass3"]), pct(data["recall"]),
-            pct(data["citations"]), pct(data["abstention"]),
-            data["latence_moyenne_s"], data["cout_moyen_usd"] * 1e6))
+            pct(data["citations"]), pct(data["abstention"]), latence, cout))
     lines += ["", "N0 ne consulte aucune fiche : son Recall@k et ses citations valent zéro par "
                    "construction. L'abstention ne porte que sur les cinq cas sans réponse."]
     table = "\n".join(lines)

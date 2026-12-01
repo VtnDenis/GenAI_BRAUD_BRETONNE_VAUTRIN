@@ -15,10 +15,10 @@ Quatre systèmes qui répondent à des questions sur les vulnérabilités logici
 
 | Niveau | Exactitude (pass^3) | Recall@k | Citations | Abstention | Latence | Coût par demande |
 |---|---|---|---|---|---|---|
-| N0 | 18 % | 0 % | 0 % | 100 % | 5.4 s | 274.0 µ$ |
-| N1 | 88 % | 100 % | 99 % | 80 % | 7.4 s | 256.0 µ$ |
-| N2 | 95 % | 100 % | 100 % | 73 % | 26.5 s | 378.0 µ$ |
-| N3 | 88 % | 100 % | 99 % | 80 % | 5.8 s | 428.0 µ$ |
+| N0 | 18 % | 0 % | 0 % | 100 % | 5,4 s | 274,0 µ$ |
+| N1 | 88 % | 100 % | 99 % | 80 % | 7,4 s | 256,0 µ$ |
+| N2 | 95 % | 100 % | 100 % | 73 % | 26,5 s | 378,0 µ$ |
+| N3 | 88 % | 100 % | 99 % | 80 % | 5,8 s | 428,0 µ$ |
 
 N0 ne consulte aucune fiche : son Recall@k et ses citations valent zéro par construction. L'abstention ne porte que sur les cinq cas sans réponse.
 
