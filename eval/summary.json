@@ -1,0 +1,83 @@
+{
+  "levels": {
+    "n0": {
+      "essais": 120,
+      "exactitude_essais": 0.2,
+      "exactitude_pass3": 0.175,
+      "abstention": 1.0,
+      "citations": 0.0,
+      "recall": 0.0,
+      "tokens_moyens": 628.5,
+      "latence_moyenne_s": 5.4,
+      "cout_moyen_usd": 0.000274,
+      "cout_total_usd": 0.0328,
+      "erreurs": 96
+    },
+    "n1": {
+      "essais": 120,
+      "exactitude_essais": 0.917,
+      "exactitude_pass3": 0.875,
+      "abstention": 0.8,
+      "citations": 0.989,
+      "recall": 1.0,
+      "tokens_moyens": 470.0,
+      "latence_moyenne_s": 7.41,
+      "cout_moyen_usd": 0.000256,
+      "cout_total_usd": 0.0308,
+      "erreurs": 10
+    },
+    "n2": {
+      "essais": 120,
+      "exactitude_essais": 0.967,
+      "exactitude_pass3": 0.95,
+      "abstention": 0.733,
+      "citations": 1.0,
+      "recall": 1.0,
+      "tokens_moyens": 856.2,
+      "latence_moyenne_s": 26.49,
+      "cout_moyen_usd": 0.000378,
+      "cout_total_usd": 0.0454,
+      "erreurs": 4
+    },
+    "n3": {
+      "essais": 120,
+      "exactitude_essais": 0.875,
+      "exactitude_pass3": 0.875,
+      "abstention": 0.8,
+      "citations": 0.989,
+      "recall": 1.0,
+      "tokens_moyens": 565.2,
+      "latence_moyenne_s": 5.82,
+      "cout_moyen_usd": 0.000428,
+      "cout_total_usd": 0.0514,
+      "erreurs": 15
+    }
+  },
+  "by_type": {
+    "n0": {
+      "docs": 0.017,
+      "multi": 0.2,
+      "unanswerable": 1.0,
+      "ambiguous": 0.133
+    },
+    "n1": {
+      "docs": 1.0,
+      "multi": 1.0,
+      "unanswerable": 0.8,
+      "ambiguous": 0.533
+    },
+    "n2": {
+      "docs": 1.0,
+      "multi": 1.0,
+      "unanswerable": 0.733,
+      "ambiguous": 1.0
+    },
+    "n3": {
+      "docs": 1.0,
+      "multi": 1.0,
+      "unanswerable": 0.8,
+      "ambiguous": 0.2
+    }
+  },
+  "rows": 480
+}
