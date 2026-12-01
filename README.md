@@ -71,13 +71,29 @@ python docs/build_docs.py
 powershell -File docs/to_pdf.ps1 -Docx "$PWD\rapport.docx" -Pdf "$PWD\rapport.pdf"
 ```
 
+## Vidéo
+
+`video.mp4` (4 minutes) est fournie dans le dépôt : tournage de l'interface par
+`docs/record_video.py`, voix off synthétisée localement avec XTTS-v2 par
+`docs/voiceover.py` à partir de `docs/narration.md`, puis assemblage par
+`docs/mux_video.py`, qui place chaque phrase sur l'instant réel de sa scène.
+
+```bash
+python docs/record_video.py     # filmage, écrit docs/video_marks.json
+python docs/voiceover.py        # écrit docs/voice/*.wav et voice_timing.json
+python docs/mux_video.py        # écrit video.mp4
+```
+
+La synthèse demande `pip install coqui-tts torch torchaudio` et un GPU ; elle n'est
+pas nécessaire pour refaire les mesures.
+
 ## Structure
 
 ```
 src/          n0.py n1.py n2.py n3.py rag.py bm25.py rrf.py tools.py prompts.py llm.py
 eval/         gen_cases.py cases.jsonl judge.py run_eval.py summarize.py
 data/         fetch_data.py build_corpus.py
-docs/         build_docs.py make_figure.py record_video.py slides/
+docs/         build_docs.py make_figure.py record_video.py voiceover.py mux_video.py slides/
 app.py        interface Chainlit
 results.csv   une ligne par essai
 ```
