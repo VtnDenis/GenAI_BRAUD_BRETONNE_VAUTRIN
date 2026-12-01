@@ -1,0 +1,23 @@
+{
+  "built_at": "2026-11-30T23:46:54",
+  "source": "NVD CVE API 2.0, flux annuels",
+  "license": "domaine public (gouvernement des Etats-Unis)",
+  "years": [
+    "2024",
+    "2025"
+  ],
+  "cve_count": 76432,
+  "with_cvss": 76077,
+  "severity_counts": {
+    "CRITICAL": 7245,
+    "MEDIUM": 37275,
+    "HIGH": 27985,
+    "LOW": 3555,
+    "NONE": 17,
+    "null": 355
+  },
+  "sha256": {
+    "nvdcve-2.0-2024.json.gz": "279fb1e521edceb3aa4dd0d6b9c4549088a88a7ce1f49d27c07ef7e4e4bfccdd",
+    "nvdcve-2.0-2025.json.gz": "bea8719868de05579cd32fa54e337327da7b1a67b735a4d65edcbe816adcd796"
+  }
+}

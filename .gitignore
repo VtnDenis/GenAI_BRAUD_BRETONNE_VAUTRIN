@@ -1,0 +1,26 @@
+# environnement
+.venv/
+__pycache__/
+*.pyc
+
+# secrets
+.env
+
+# données et index reconstruits par data/fetch_data.py, data/build_corpus.py et src/index.py
+data/raw/
+data/cves.jsonl
+data/cache/
+
+# artefacts de build / assistants
+data/video_raw/
+data/video_work/
+eval/archive_run1/
+eval/ui_probe*.png
+.files/
+data/tmp_*
+data/preview/
+*.webm
+AGENTS.md
+.oc/
+notes/
+*.tmp
