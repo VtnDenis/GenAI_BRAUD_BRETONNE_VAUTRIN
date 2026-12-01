@@ -26,5 +26,6 @@ notes/
 *.tmp
 data/outbox.jsonl
 data/voice_track.wav
+data/record.log
 video_muet.mp4
 docs/voice/
