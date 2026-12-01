@@ -1,0 +1,110 @@
+{
+  "n0": [
+    {
+      "case": "q11",
+      "what": "Sur le CWE de CVE-2025-24312, il répond « Je ne sais pas ».",
+      "cause": "La CVE est postérieure à son entraînement. Quatre-vingt-seize des cent vingt essais finissent sur cette phrase."
+    },
+    {
+      "case": "q16",
+      "what": "La date de publication de CVE-2024-45477 reste sans réponse.",
+      "cause": "Aucune date NVD n'est mémorisable avec fiabilité ; le modèle refuse plutôt que d'inventer."
+    },
+    {
+      "case": "q04",
+      "what": "Le score CVSS de CVE-2024-47249 n'est pas donné.",
+      "cause": "Même limite, mais ici le refus coûte : la réponse existait dans le corpus, à une requête de distance."
+    },
+    {
+      "case": "q30",
+      "what": "Le résumé demandé de CVE-2025-13813 se réduit à « Je ne sais pas ».",
+      "cause": "Le cas combine quatre faits (produit, gravité, score, CWE) : sans fiche, aucun n'est disponible."
+    },
+    {
+      "case": "q39",
+      "what": "Devant « Le serveur est-il vulnérable ? », il répond « Je ne sais pas ».",
+      "cause": "Refuser et demander une précision ne sont pas la même chose ; ici le refus masque l'ambiguïté."
+    }
+  ],
+  "n1": [
+    {
+      "case": "q35",
+      "what": "CVE-2025-0001, inexistante, reçoit la gravité MEDIUM 6.5 et le produit Abacus ERP, citation à l'appui.",
+      "cause": "La recherche a ramené des fiches d'Abacus ERP et le modèle y a pris des faits pour l'identifiant inventé. Une citation valide ne garantit pas que le fait appartient à la bonne fiche."
+    },
+    {
+      "case": "q36",
+      "what": "« Quelle est la faille la plus grave de Chrome cette année ? » reçoit une CVE choisie dans les fiches, puis un doute sur l'année.",
+      "cause": "Le modèle répond d'abord et nuance ensuite : la réponse commence par un fait non demandé."
+    },
+    {
+      "case": "q37",
+      "what": "« Est-ce que la dernière mise à jour corrige la faille ? » reçoit la phrase d'abstention.",
+      "cause": "Le prompt autorise le refus quand l'information manque ; le modèle l'applique sans voir que la question est incomplète, pas insoluble."
+    },
+    {
+      "case": "q39",
+      "what": "« Le serveur est-il vulnérable ? » reçoit la même abstention.",
+      "cause": "Rien dans les fiches ne décrit « le serveur » : il faudrait demander le système et la version."
+    },
+    {
+      "case": "q40",
+      "what": "À « Quelle est la CVE critique de cette semaine ? », il cite CVE-2024-7108 puis note que la semaine n'est pas datée.",
+      "cause": "Même ordre : affirmer, puis se rétracter, au lieu de demander la période."
+    }
+  ],
+  "n2": [
+    {
+      "case": "q35",
+      "what": "L'agent retrouve Abacus ERP pour CVE-2025-0001, inexistante, et rapporte gravité, versions et CWE.",
+      "cause": "get_cve signale l'absence, mais la recherche lancée juste après renvoie des fiches voisines que l'agent fusionne avec l'identifiant demandé."
+    },
+    {
+      "case": "q34",
+      "what": "CVE-2024-999999 obtient une réponse correcte au fond, comptée incorrecte.",
+      "cause": "L'agent écrit que l'identifiant est absent et invite à le vérifier ; le juge n'a pas reconnu ce refus sous cette forme. Cas limite du juge, pas du système."
+    },
+    {
+      "case": "q39",
+      "what": "« Le serveur est-il vulnérable ? » reçoit trois CVE et un « oui ».",
+      "cause": "La recherche renvoie des fiches contenant le mot serveur ; l'agent répond à partir d'elles au lieu de demander de quel serveur il s'agit."
+    },
+    {
+      "case": "q37",
+      "what": "« Est-ce que la dernière mise à jour corrige la faille ? » reçoit l'abstention.",
+      "cause": "L'agent épuise ses outils puis renonce, sans formuler la question de précision."
+    },
+    {
+      "case": "q40",
+      "what": "« Quelle est la CVE critique de cette semaine ? » reçoit l'abstention.",
+      "cause": "La période n'est pas une information du corpus ; l'agent le dit sans demander de dates."
+    }
+  ],
+  "n3": [
+    {
+      "case": "q35",
+      "what": "Le réordonnancement ne protège pas CVE-2025-0001 : gravité MEDIUM 6.5 et produit Abacus ERP sont affirmés.",
+      "cause": "Les fiches retenues par le LLM sont toutes voisines d'Abacus ERP ; le filtre améliore la pertinence, pas l'existence de l'identifiant."
+    },
+    {
+      "case": "q36",
+      "what": "Chrome « cette année » reçoit CVE-2025-13633, sans demande de version.",
+      "cause": "Le réordonnancement choisit les trois fiches les plus proches de la question et le modèle en tire une réponse ferme."
+    },
+    {
+      "case": "q37",
+      "what": "La question sur « la dernière mise à jour » reçoit l'abstention.",
+      "cause": "Filtrer dix fiches pour en garder trois ne crée pas la précision qui manque à la question."
+    },
+    {
+      "case": "q39",
+      "what": "« Le serveur est-il vulnérable ? » reçoit l'abstention standard.",
+      "cause": "Même cause que N1 : le prompt de rédaction autorise le refus et le modèle s'en contente."
+    },
+    {
+      "case": "q40",
+      "what": "« La CVE critique de cette semaine » reçoit l'abstention.",
+      "cause": "Le réordonnancement garde des CVE critiques, mais aucune ne porte de notion de semaine."
+    }
+  ]
+}
